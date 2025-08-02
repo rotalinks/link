@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>UrbanRota Yönlendirme</title>
+  <script>
+    window.onload = function () {
+      const id = new URLSearchParams(location.search).get('id');
+      const deeplink = `urbanrota://etkinlik/${id}`;
+      const store = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+        ? 'https://apps.apple.com/app/idYOUR_APP_ID'
+        : 'https://play.google.com/store/apps/details?id=com.rojar.rota';
+
+      window.location = deeplink;
+      setTimeout(() => { window.location = store; }, 1500); // 1.5 sn bekle
+    };
+  </script>
+</head>
+<body>Yönlendiriliyor...</body>
+</html>
